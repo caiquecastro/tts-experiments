@@ -38,9 +38,16 @@ class VoxtralTTS:
 
         self.server_process = subprocess.Popen(
             [
-                "vllm", "serve", MODEL_ID, "--omni",
-                "--host", "0.0.0.0", "--port", "8000",
-                "--stage-configs-path", STAGE_CONFIGS,
+                "vllm",
+                "serve",
+                MODEL_ID,
+                "--omni",
+                "--host",
+                "0.0.0.0",
+                "--port",
+                "8000",
+                "--stage-configs-path",
+                STAGE_CONFIGS,
             ],
         )
 
@@ -86,9 +93,9 @@ class VoxtralTTS:
 
 @app.local_entrypoint()
 def main(
-    text: str = "Suellen, me traz um pouco de água, por favor!",
+    text: str = "Atenção: o desembarque ocorrerá na plataforma três; por favor, certifique-se de que não esqueceu nenhum objeto, como chaves, celulares ou bolsas.",
     voice: str = "pt_male",
-    output: str = "output.wav",
+    output: str = "airport_message_1_voxtral.wav",
 ):
     import soundfile as sf
 
